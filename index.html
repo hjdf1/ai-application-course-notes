@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《人工智能应用》课程笔记：了解 DeepSeek、GitHub，以及在 Windows 的 Codex 中接入 DeepSeek 和调用 API。">
+  <title>《人工智能应用》课程笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="返回页面顶部">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>
+        <strong>人工智能应用</strong>
+        <small>课程笔记</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#notes">我的笔记</a>
+      <a href="#deepseek">DeepSeek</a>
+      <a href="#github">GitHub</a>
+      <a href="#codex">Codex</a>
+      <a href="#api">API</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">★</span> 一门课，三条上手路线</p>
+        <h1>把 DeepSeek、GitHub 和 Codex <span class="highlight">串起来</span></h1>
+        <p class="hero-intro">
+          从认识模型，到公开课程仓库，再到 Windows 下配置 Codex 和调用 API。
+          每一页都能读，每一条笔记都能自己改。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#notes">打开我的笔记</a>
+          <a class="button button-secondary" href="#deepseek">开始阅读</a>
+        </div>
+        <ul class="hero-tags" aria-label="页面特色">
+          <li>Windows 可操作</li>
+          <li>命令可复制</li>
+          <li>笔记可编辑</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="spark spark-one">✦</span>
+        <span class="spark spark-two">✧</span>
+        <span class="spark spark-three">✦</span>
+
+        <div class="robot-card">
+          <svg class="robot" viewBox="0 0 260 260" role="img" aria-label="抱着课程笔记的卡通机器人">
+            <path class="robot-shadow" d="M49 231c28-16 132-18 164 0 17 9 1 21-81 21-79 0-101-11-83-21Z"/>
+            <path class="robot-body" d="M66 90c0-30 25-54 56-54h17c31 0 56 24 56 54v76c0 28-23 51-51 51H117c-28 0-51-23-51-51Z"/>
+            <path class="robot-face" d="M83 91c0-20 16-36 36-36h23c20 0 36 16 36 36v37c0 20-16 36-36 36h-23c-20 0-36-16-36-36Z"/>
+            <circle class="robot-eye" cx="112" cy="107" r="8"/>
+            <circle class="robot-eye" cx="151" cy="107" r="8"/>
+            <path class="robot-smile" d="M117 129c8 10 23 11 31 0"/>
+            <path class="robot-antenna" d="M131 34V17"/>
+            <circle class="robot-antenna-tip" cx="131" cy="13" r="9"/>
+            <path class="robot-ear" d="M67 109H49v30h18M195 109h18v30h-18"/>
+            <path class="robot-arm" d="M74 154c-22 7-28 27-16 43"/>
+            <path class="robot-arm" d="M188 154c22 7 28 27 16 43"/>
+            <g class="book">
+              <path d="M77 182c29-7 59-7 88 0v43c-29-7-59-7-88 0Z"/>
+              <path d="M165 182v43c10-5 21-6 31-5v-43c-10-1-21 1-31 5Z"/>
+              <path d="M165 182c-29-7-59-7-88 0 20 1 41 5 59 12 11-7 19-10 29-12Z"/>
+            </g>
+          </svg>
+          <span class="robot-note">一起学习！</span>
+        </div>
+
+        <div class="floating-card floating-card-one">
+          <span>01</span>
+          <strong>DeepSeek</strong>
+        </div>
+        <div class="floating-card floating-card-two">
+          <span>02</span>
+          <strong>GitHub</strong>
+        </div>
+        <div class="floating-card floating-card-three">
+          <span>03</span>
+          <strong>Codex + API</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip" aria-label="项目特色">
+      <article class="feature-card feature-yellow">
+        <span class="feature-icon" aria-hidden="true">✦</span>
+        <div>
+          <h2>课程主题集中</h2>
+          <p>只整理 DeepSeek、GitHub、Codex 和 API 调用。</p>
+        </div>
+      </article>
+      <article class="feature-card feature-blue">
+        <span class="feature-icon" aria-hidden="true">↗</span>
+        <div>
+          <h2>Windows 可直接做</h2>
+          <p>步骤使用 PowerShell，命令集中在页面里。</p>
+        </div>
+      </article>
+      <article class="feature-card feature-mint">
+        <span class="feature-icon" aria-hidden="true">✎</span>
+        <div>
+          <h2>笔记由你掌握</h2>
+          <p>想补充或修改时，不用改代码，直接在页面操作。</p>
+        </div>
+      </article>
+      <article class="feature-card feature-pink">
+        <span class="feature-icon" aria-hidden="true">◉</span>
+        <div>
+          <h2>两种接口分清楚</h2>
+          <p>Codex 的 Responses API 与直接 Chat API 不混用。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">MY NOTEBOOK</p>
+          <h2>我的课程笔记</h2>
+          <p>新增、修改或删除笔记。内容自动保存在当前浏览器，也可以导出备份。</p>
+        </div>
+        <div class="note-counter" aria-live="polite">
+          <strong id="note-count">0</strong>
+          <span>条笔记</span>
+        </div>
+      </div>
+
+      <div class="notes-workbench">
+        <form class="note-editor" id="note-form">
+          <div class="editor-header">
+            <span class="editor-tape" aria-hidden="true"></span>
+            <div>
+              <p id="editor-mode">写一条新笔记</p>
+              <h3>记下刚刚学到的东西</h3>
+            </div>
+          </div>
+
+          <input type="hidden" id="note-id">
+
+          <label class="field">
+            <span>标题</span>
+            <input id="note-title" name="title" type="text" maxlength="80" placeholder="例如：Codex 配好后的检查方法" required>
+          </label>
+
+          <label class="field">
+            <span>分类</span>
+            <select id="note-tag" name="tag">
+              <option>DeepSeek</option>
+              <option>GitHub</option>
+              <option>Codex</option>
+              <option>API</option>
+              <option>其他</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>内容</span>
+            <textarea id="note-content" name="content" rows="8" maxlength="4000" placeholder="写下知识点、命令、踩坑记录或自己的理解……" required></textarea>
+          </label>
+
+          <div class="editor-actions">
+            <button class="button button-primary" id="save-note" type="submit">添加到笔记</button>
+            <button class="button button-ghost" id="cancel-edit" type="button" hidden>取消修改</button>
+          </div>
+          <p class="save-hint" id="save-hint" aria-live="polite">笔记只保存在当前浏览器，不会自动公开到 GitHub。</p>
+        </form>
+
+        <div class="notes-panel">
+          <div class="notes-toolbar">
+            <p><span aria-hidden="true">✎</span> 点击任意笔记的“修改”即可编辑。</p>
+            <div class="note-tools">
+              <button class="tool-button" id="export-notes" type="button">导出备份</button>
+              <button class="tool-button" id="import-trigger" type="button">导入备份</button>
+              <input id="import-notes" type="file" accept="application/json,.json" hidden>
+            </div>
+          </div>
+
+          <div class="empty-notes" id="empty-notes" hidden>
+            <span aria-hidden="true">✏️</span>
+            <h3>笔记本还是空的</h3>
+            <p>在左边写下第一条课程笔记吧。</p>
+          </div>
+
+          <div class="notes-list" id="notes-list" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section" id="deepseek">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / MODEL</p>
+          <h2>先认识 DeepSeek</h2>
+          <p>它不仅是一个聊天窗口，也是一个可以通过 API 接入其他工具的大语言模型平台。</p>
+        </div>
+        <span class="sticker sticker-blue">模型 + 接口</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card lesson-wide">
+          <div class="card-number">A</div>
+          <h3>DeepSeek 在课程里的三层角色</h3>
+          <div class="three-steps">
+            <div>
+              <span>1</span>
+              <strong>模型层</strong>
+              <p>选择 <code>deepseek-flash</code> 或 <code>deepseek-v4-pro</code>。</p>
+            </div>
+            <div>
+              <span>2</span>
+              <strong>接口层</strong>
+              <p>发送请求，读取回答、结束原因与 token 用量。</p>
+            </div>
+            <div>
+              <span>3</span>
+              <strong>工具层</strong>
+              <p>把模型接进 Codex 或自己的应用。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson-card lesson-yellow">
+          <div class="card-number">B</div>
+          <h3>当前常用模型</h3>
+          <dl class="mini-list">
+            <div>
+              <dt><code>deepseek-flash</code></dt>
+              <dd>快速模型，可处理文本和图片输入，适合日常问答与编程辅助。</dd>
+            </div>
+            <div>
+              <dt><code>deepseek-v4-pro</code></dt>
+              <dd>专业模型，适合更复杂的推理、分析和代码任务。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="lesson-card lesson-pink">
+          <div class="card-number">C</div>
+          <h3>API Key 是什么</h3>
+          <p>它是程序访问 DeepSeek 的凭证，可能产生费用。不要分享、截图或提交到公开仓库。</p>
+          <div class="important-note">
+            <span aria-hidden="true">!</span>
+            <p>公开页面里只能出现占位符，不能出现真实密钥。</p>
+          </div>
+        </article>
+
+        <article class="lesson-card lesson-blue">
+          <div class="card-number">D</div>
+          <h3>两条接口路径</h3>
+          <div class="path-compare">
+            <div>
+              <strong>Codex 接入</strong>
+              <code>wire_api = "responses"</code>
+            </div>
+            <span aria-hidden="true">≠</span>
+            <div>
+              <strong>直接 API 调用</strong>
+              <code>/chat/completions</code>
+            </div>
+          </div>
+          <p>名称不同，请求协议也不同，不能只替换一个网址就混用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="github">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / COLLABORATION</p>
+          <h2>GitHub 让笔记有了公开主页</h2>
+          <p>Git 记录修改历史，GitHub 把仓库放到云端。公开仓库链接可以发给老师和同学。</p>
+        </div>
+        <span class="sticker sticker-yellow">Public 可访问</span>
+      </div>
+
+      <div class="github-flow" aria-label="GitHub 基本流程">
+        <article>
+          <span class="flow-index">01</span>
+          <h3>创建仓库</h3>
+          <p>一个项目对应一个 Repository，用来保存文件和版本历史。</p>
+        </article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article>
+          <span class="flow-index">02</span>
+          <h3>写 README</h3>
+          <p>GitHub 会自动把 <code>README.md</code> 显示在仓库首页。</p>
+        </article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article>
+          <span class="flow-index">03</span>
+          <h3>分享链接</h3>
+          <p>公开仓库中的页面无需登录就能查看，适合课程展示。</p>
+        </article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article>
+          <span class="flow-index">04</span>
+          <h3>持续修改</h3>
+          <p>每次提交保留一个版本；较大改动可以用分支和 Pull Request。</p>
+        </article>
+      </div>
+
+      <div class="term-strip">
+        <div><strong>Git</strong><span>版本控制</span></div>
+        <div><strong>Commit</strong><span>一次修改记录</span></div>
+        <div><strong>Branch</strong><span>独立修改线路</span></div>
+        <div><strong>Fork</strong><span>复制到自己的账户</span></div>
+        <div><strong>Pull Request</strong><span>请求合并修改</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="codex">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">03 / WINDOWS SETUP</p>
+          <h2>在 Codex 里接入 DeepSeek</h2>
+          <p>使用 DeepSeek 官方方法一：在 Windows PowerShell 中运行一键配置脚本。</p>
+        </div>
+        <span class="sticker sticker-mint">方法一</span>
+      </div>
+
+      <div class="setup-layout">
+        <div class="setup-steps">
+          <article class="step-card">
+            <span class="step-badge">1</span>
+            <div>
+              <h3>先让 Codex 运行一次</h3>
+              <p>确认 <code>%USERPROFILE%\.codex</code> 目录已经存在，并准备好 DeepSeek API Key。</p>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">2</span>
+            <div>
+              <h3>运行官方一键脚本</h3>
+              <div class="code-box">
+                <code id="setup-command">irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code>
+                <button class="copy-button" type="button" data-copy-target="setup-command">复制</button>
+              </div>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">3</span>
+            <div>
+              <h3>按菜单选择模型</h3>
+              <ul class="menu-list">
+                <li><kbd>1</kbd> 使用 <code>deepseek-flash</code></li>
+                <li><kbd>2</kbd> 使用 <code>deepseek-v4-pro</code></li>
+                <li><kbd>9</kbd> 恢复原来的 Codex 配置</li>
+              </ul>
+            </div>
+          </article>
+          <article class="step-card">
+            <span class="step-badge">4</span>
+            <div>
+              <h3>重启并检查模型</h3>
+              <p>重新打开 Codex，确认启动界面或模型选择器显示 DeepSeek 模型。</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="side-note side-note-yellow">
+          <span class="sticker sticker-yellow">小提醒</span>
+          <h3>脚本会改动这些位置</h3>
+          <ul>
+            <li><code>%USERPROFILE%\.codex\config.toml</code></li>
+            <li><code>%USERPROFILE%\.codex\models.json</code></li>
+            <li><code>%USERPROFILE%\.codex\backup-deepseek\</code></li>
+          </ul>
+          <p>官方脚本会先备份配置。配置文件中含密钥，截图前要隐藏 <code>experimental_bearer_token</code>。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">04 / DIRECT API</p>
+          <h2>直接调用 DeepSeek API</h2>
+          <p>直接对话使用 Chat Completions 接口，和 Codex 的 Responses 接入是两条路径。</p>
+        </div>
+        <span class="sticker sticker-pink">POST</span>
+      </div>
+
+      <div class="api-layout">
+        <article class="api-summary">
+          <p class="api-label">请求地址</p>
+          <div class="code-box code-box-large">
+            <code id="api-url">POST https://api.deepseek.com/chat/completions</code>
+            <button class="copy-button" type="button" data-copy-target="api-url">复制</button>
+          </div>
+          <div class="api-facts">
+            <div><span>Model</span><strong><code>deepseek-flash</code></strong></div>
+            <div><span>Auth</span><strong>Bearer API Key</strong></div>
+            <div><span>Type</span><strong>application/json</strong></div>
+          </div>
+          <div class="important-note">
+            <span aria-hidden="true">!</span>
+            <p>示例从当前 PowerShell 会话的环境变量读取密钥，不把 Key 写进文件。</p>
+          </div>
+        </article>
+
+        <article class="api-example">
+          <details>
+            <summary>展开 PowerShell 调用示例</summary>
+            <div class="code-box code-block">
+              <pre><code id="api-command">$env:DEEPSEEK_API_KEY = Read-Host "请输入 DeepSeek API Key"
+
+$headers = @{
+    Authorization = "Bearer $env:DEEPSEEK_API_KEY"
+}
+
+$bodyObject = @{
+    model = "deepseek-flash"
+    messages = @(
+        @{ role = "system"; content = "你是一名课程助教。请使用中文回答。" }
+        @{ role = "user"; content = "请用三句话说明什么是大语言模型。" }
+    )
+    thinking = @{ type = "enabled" }
+    reasoning_effort = "high"
+    stream = $false
+}
+
+$json = $bodyObject | ConvertTo-Json -Depth 10
+$bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+
+$response = Invoke-RestMethod `
+    -Method Post `
+    -Uri "https://api.deepseek.com/chat/completions" `
+    -Headers $headers `
+    -ContentType "application/json; charset=utf-8" `
+    -Body $bodyBytes
+
+$response.choices[0].message.content</code></pre>
+              <button class="copy-button" type="button" data-copy-target="api-command">复制全部</button>
+            </div>
+          </details>
+
+          <div class="response-grid">
+            <div>
+              <strong>message.content</strong>
+              <span>最终回答</span>
+            </div>
+            <div>
+              <strong>finish_reason</strong>
+              <span>结束原因</span>
+            </div>
+            <div>
+              <strong>usage.total_tokens</strong>
+              <span>总 token 用量</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap-up">
+      <div class="wrap-up-card">
+        <div>
+          <p class="section-kicker">READY TO TRY?</p>
+          <h2>现在轮到你了</h2>
+          <p>先把知识点写进自己的笔记，再照着命令动手操作。遇到问题时，把错误信息和排查过程一起记下来。</p>
+        </div>
+        <a class="button button-primary" href="#notes">回去写一条笔记</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>《人工智能应用》课程笔记</p>
+    <div>
+      <a href="https://github.com/hjdf1/ai-application-course-notes">GitHub 仓库</a>
+      <a href="https://github.com/hjdf1/ai-application-course-notes/blob/main/README.md">详细 README</a>
+      <a href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex/">DeepSeek 接入文档</a>
+    </div>
+    <small>© <span id="current-year">2026</span> 人工智能应用课程笔记</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

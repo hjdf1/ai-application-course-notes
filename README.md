@@ -2,6 +2,10 @@
 
 本仓库用于整理《人工智能应用》课程中的 DeepSeek、GitHub，以及 Windows 环境下在 Codex 中接入 DeepSeek 并调用 API 的实践笔记。仓库公开后，老师和同学可通过本 README 快速了解项目内容并使用其中的操作步骤。
 
+> **在线课程笔记页面：** <https://hjdf1.github.io/ai-application-course-notes/>
+>
+> 页面支持卡通式阅读界面，并可以直接新增、修改或删除个人笔记。个人笔记保存在当前浏览器中，也可以通过页面按钮导出或导入 JSON 备份。
+
 ## 项目特色
 
 | 特色 | 说明 |
